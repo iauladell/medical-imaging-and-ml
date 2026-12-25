@@ -4,7 +4,7 @@
 
 Python · NumPy · OpenCV · scikit-learn · XGBoost · TensorFlow/Keras · pydicom
 
-From opening a DICOM file for the first time to training a U-Net. The six practical sessions of *Medical Image Analysis for Diagnosis* are here with their code and their complete reports, and there are two more notebooks about diabetes. I prefer to show the real results, also when they are not spectacular.
+From opening a DICOM file for the first time to training a U-Net. The six practical sessions of *Medical Image Analysis for Diagnosis* are here with their code and their complete reports, and there is also a [project about diabetes](diabetes-prediction/README.md). I prefer to show the real results, also when they are not spectacular.
 
 ![Vessels segmented with classic filters and with a U-Net](figures/vessels_classic_vs_unet.png)
 
@@ -54,24 +54,19 @@ With the accuracy alone, session 4 is better. If I think about the patient, I am
 
 The augmentation that helped us in session 5 was a disaster here. In a classification you can rotate the image and the answer is the same. In a segmentation, you have to rotate the answer too, and our generator was only rotating the image.
 
-## Two more notebooks
+## Diabetes prediction
 
-| Notebook | What it does | Result |
-|---|---|---|
-| [Diabetes](notebooks/4_diabetes_clustering_and_svm.ipynb) | Cleaning, exploration, four types of clustering and SVM | SVM with balanced classes: recall 0.75 ± 0.10, AUC 0.79 ± 0.05 (5 folds) |
-| [Neural network from scratch](notebooks/5_neural_network_from_scratch.ipynb) | Feed-forward and backpropagation written in NumPy | Accuracy 0.73, sensitivity 0.72, specificity 0.74 (5 folds) |
+Another project, from the course about medical data: clustering, SVM and a **neural network that I wrote from scratch**. It has its own folder, with the final report, the code and the data: **[diabetes-prediction](diabetes-prediction/README.md)**.
 
 ## Some honest notes
 
 - In the U-Net we chose the changes and the threshold looking at the same 20 test images, so 0.82, the best one, is a bit optimistic. With a third group of images it would be a fairer number. Also, this IoU is the mean of two classes, vessel and background, and the background is the easy one.
 - In session 5 the validation accuracy moves a lot. In the last training it was 0.856 in epoch 39 and 0.792 in epoch 40. So a small difference between two networks does not mean much.
-- In the diabetes notebook, two clustering tests give an accuracy of 1.0 and 0.97. **They are not good results.** After adding columns with the clusters and the outcome, the "all columns except the last" selection included the answer in the data. The numbers to look at are the cross-validated ones of the SVM.
-- In the neural network from scratch the data are scaled before splitting the folds, so the result can be a little optimistic. In the final SVM of the diabetes notebook the scaling and SMOTE are done inside each fold, which is the correct way.
 
 ## Data
 
-The data sets are not included: they were given by the course and are not ours to share. The paths point to a `data/` folder. The DICOM images that appear in the reports were already anonymised.
+The data sets of the six sessions are not included: they were given by the course and are not ours to share. The paths point to a `data/` folder. The DICOM images that appear in the reports were already anonymised.
 
 ## Credits
 
-The six sessions were done with Mireia Ferrer, and the two other notebooks were group work. The structure of the sessions follows the guide of the course. The text inside the notebooks is in Catalan.
+The six sessions were done with Mireia Ferrer, and the diabetes project was done by a team of five. The structure of the sessions follows the guide of the course. The text inside the notebooks is in Catalan.
